@@ -455,7 +455,7 @@ export default function SellerOrdersList() {
             </div>
 
             <UpdateStatusModal
-                key={statusTarget ? `${statusTarget.order.id}-${statusTarget.nextStatus}` : "none"}
+                key={statusTarget ? `status-${statusTarget.order.id}-${statusTarget.nextStatus}` : "status-closed"}
                 open={Boolean(statusTarget)}
                 order={statusTarget?.order}
                 nextStatus={statusTarget?.nextStatus}
@@ -466,7 +466,7 @@ export default function SellerOrdersList() {
             />
 
             <CancelOrderModal
-                key={cancelTarget?.id ?? "none"}
+                key={cancelTarget ? `cancel-${cancelTarget.id}` : "cancel-closed"}
                 open={Boolean(cancelTarget)}
                 order={cancelTarget}
                 loading={Boolean(cancelTarget) && updatingId === cancelTarget.id}

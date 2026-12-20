@@ -372,7 +372,7 @@ export default function SellerOrderDetails({ orderId }) {
             </div>
 
             <UpdateStatusModal
-                key={nextStatus ?? "none"}
+                key={nextStatus ? `status-${nextStatus}` : "status-closed"}
                 open={Boolean(nextStatus)}
                 order={order}
                 nextStatus={nextStatus}
@@ -383,7 +383,7 @@ export default function SellerOrderDetails({ orderId }) {
             />
 
             <CancelOrderModal
-                key={cancelOpen ? order.id : "none"}
+                key={cancelOpen ? `cancel-${order.id}` : "cancel-closed"}
                 open={cancelOpen}
                 order={order}
                 loading={busy}
