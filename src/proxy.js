@@ -1,12 +1,19 @@
 import Cookies from "js-cookie";
 import {  NextRequest, NextResponse } from "next/server";
+import { isUsableToken } from "./lib/sellerSession";
 
 export async function proxy(request){
  const url = request.nextUrl.clone();
 
  const {pathname} = url;
  
-   const sellerToken = request.cookies.get("sellerToken")?.value;
+   const rawSellerToken = request.cookies.get("sellerToken")?.value;
+   // An expired seller token counts as signed out, so the seller lands on login instead of a page full of failing API calls
+   const sellerToken = isUsableToken(rawSellerToken) ? rawSellerToken : undefined;
+   const dropStaleSellerToken = (response) => {
+     if (rawSellerToken && !sellerToken) response.cookies.delete("sellerToken");
+     return response;
+   };
    const adminToken= request.cookies.get("adminToken")?.value;
    const verifyToken= request.cookies.get("verifyToken")?.value;
 
@@ -16,7 +23,7 @@ export async function proxy(request){
     return NextResponse.redirect(new URL("/seller", request.url));
   }
   else{
- return NextResponse.next();
+ return dropStaleSellerToken(NextResponse.next());
   }
   }
 
@@ -62,7 +69,7 @@ if(pathname.startsWith("/admin")){
  
  if(pathname.startsWith("/seller")){
     if(!sellerToken){
-        return NextResponse.redirect(new URL("/seller-login",request.url))
+        return dropStaleSellerToken(NextResponse.redirect(new URL("/seller-login",request.url)))
     }
     else {
       return NextResponse.next();

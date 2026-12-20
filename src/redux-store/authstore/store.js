@@ -10,6 +10,7 @@ import  ShopsReducer from './shops/reducer';
 import  AdminReducer  from './admin/reducer';
 import { productReducer } from './product/reducer';
 import AdminDashBoardReducer from './adminDashboard/reducer';
+import orderReducer from './order/reducer';
 // import adminauthreducer from "./adminauth/reducer";
 // import AdminComponentsReducer from"./admincomponents/reducer";
 // import { PurchaseReducer } from './purchase/reducer';
@@ -23,6 +24,7 @@ const rootReducer = combineReducers({
   AdminReducer:AdminReducer,
   ShopsReducer:ShopsReducer,
   AdminDashBoardReducer:AdminDashBoardReducer,
+  orderReducer:orderReducer,
 //   auth: authreducer,
 //   adminauth:adminauthreducer,
 // AdminCR:AdminComponentsReducer,
